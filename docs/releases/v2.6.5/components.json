@@ -1,0 +1,79 @@
+[
+  {
+    "source_branch": "codex/blood-rage-30s",
+    "version": "0.2.85",
+    "archive": "Hatchet-0.2.85-Test.zip",
+    "archive_sha256": "5a1414ee6824c4b256bb4f1671c6a4fc285ebd5366f57ff027a41798b5a857cf",
+    "source_commit": "82099fa8a44a50cabbb594b82b97547243ea442c",
+    "verified_dll_sha256": "8e0f29bfd8bb9fdccc4f2e8ed50affa899599106f38625263bae88817e6ac75f",
+    "package": "NT1Ho-Hatchet",
+    "core_sha256": "22ae2fb8819482063f201aa88f3b97163a2a61777d5d74faaaee2441cd12f7ce",
+    "description": "抱脸虫扑脸时保留短柄手斧，可直接自救；其他物品仍按原版掉落。",
+    "evidence_commit": "debb223bd0a915e115a223bc356c8a492a28aba9"
+  },
+  {
+    "archive": "UniversalWrench-0.2.30-dev-Test.zip",
+    "archive_sha256": "dce7a661dbd51c132d7d399f850fedec3de79041d18df4aa81d6207dee1d2562",
+    "description": "优化车载机枪操作和货舱充电，修复哆啦口袋误拒、对讲机无法收纳。",
+    "source_commit": "124db8b3a7ab047343660f9c3140b2b1962c5055",
+    "verified_dll_sha256": "f8f3eab0f3339d2eadd2fbcd0d085fa363186d765a2291bbb15567f3935b49b4",
+    "package": "NT1Ho-UniversalWrench",
+    "version": "0.2.30-dev",
+    "source_branch": "codex/cruiser-turret",
+    "evidence_commit": "552d38154350774978002ba8e9db039d63a99576"
+  },
+  {
+    "version": "1.0.4",
+    "verified_dll_sha256": "ad2f4c73d6872bc6602cb2445e447985e7e33e681c0307800c8bc00085b58b80",
+    "source_commit": "a68f37142b71a5f4abcc92d1233877e74e2c5cc7",
+    "source_branch": "development/v2.6",
+    "package": "NT1Ho-CrewCompatibility",
+    "description": "房主按当前尸体身份确认复活，忽略旧请求，恢复本地 HUD 并保留至少 1 HP。"
+  },
+  {
+    "package": "NT1Ho-WesleyImageReader",
+    "version": "0.1.4",
+    "source_branch": "development/wesley-standalone",
+    "source_commit": "621ea3a89b90f98693f1f3bc60e3ee70ad3e785f",
+    "verified_dll_sha256": "1bb835138d38bea25a156bb3c311bfde273a4ce835a6b12668bf5ce20ac9b5e9",
+    "reader_data_sha256": "53071f58fd7ffa432482f9fbfc3c483794acf75b6ddcdebb94252e6b91e3d99d",
+    "description": "补齐大军械库任务屏幕，修复秘密档案查看和名称，改善中文断行与长文滚动。",
+    "archive": "NT1Ho-Wesley_Moons_ZH-1.0.0.zip"
+  },
+  {
+    "package": "NT1Ho-WesleyZhCN",
+    "version": "1.3.2",
+    "source_branch": "development/wesley-standalone",
+    "source_commit": "621ea3a89b90f98693f1f3bc60e3ee70ad3e785f",
+    "verified_dll_sha256": "699e8443d8054ab18e256f5d6849db66b344970da7f2eaa223f30e7a83a0d539",
+    "description": "Wesley 1.3.2 覆盖 31 段视频、226 个语音播放资源，共 1,121 条字幕。补充地图语音、厂区广播、《清除协议》和荒芜对白，修复进场后才启动的原生广播漏字幕。",
+    "archive": "NT1Ho-Wesley_Moons_ZH-1.0.0.zip"
+  },
+  {
+    "package": "ButteryStancakes-RestoreMapper",
+    "version": "1.5.0",
+    "archive": "RestoreMapper-1.5.0.zip",
+    "archive_sha256": "0a0bed67d61608bd806e550ff1d09423846e67e36ffb8eafac14ac492a70e1a6",
+    "description": "手持雷达地图，刷新当前视野并显示返回主入口的路线。",
+    "verified_dll_sha256": "32592f5887c461fcfd9a08ee31903a60cff37ef95bfd9d3f0196aafa5893e086",
+    "download_url": "https://thunderstore.io/package/download/ButteryStancakes/RestoreMapper/1.5.0/",
+    "dependencies": [
+      "BepInEx-BepInExPack-5.4.2305"
+    ],
+    "source_url": "https://github.com/ButteryStancakes/RestoreMapper/tree/ecfd6052a410fda43b5bcf4c4697e5a893d9b314",
+    "license": "GPL-3.0"
+  },
+  {
+    "package": "sunnobunno-LandMineFartReverb",
+    "version": "1.0.3",
+    "archive": "LandMineFartReverb-1.0.3.zip",
+    "archive_sha256": "6705adbffc722717553633f15022c3c235d7b654253d5c3115a0abe81cf4d573",
+    "description": "为原版地雷及重新部署的便携地雷替换爆炸音效。",
+    "verified_dll_sha256": "bbbcbd451477fe55302d15d0ed5e52fd7713df1f81e47f26887cb17f2d42b25a",
+    "download_url": "https://thunderstore.io/package/download/sunnobunno/LandMineFartReverb/1.0.3/",
+    "dependencies": [
+      "BepInEx-BepInExPack-5.4.2100"
+    ],
+    "license": "上游发行包未注明"
+  }
+]

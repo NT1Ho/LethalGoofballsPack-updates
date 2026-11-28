@@ -1,0 +1,152 @@
+[
+    {
+        "path":  "BepInEx/config/butterystancakes.lethalcompany.restoremapper.cfg",
+        "kind":  "新增",
+        "before_sha256":  null,
+        "after_sha256":  "553b3199cc3e41267858938d7fa0e653134f49c9efaff723ef8bb95cc1058ad9"
+    },
+    {
+        "path":  "BepInEx/pack-info/ButteryStancakes-RestoreMapper/CHANGELOG.md",
+        "kind":  "新增",
+        "before_sha256":  null,
+        "after_sha256":  "a5e91e1ed9ac477237fe20993beb3c3c933c4291761cd32f4542b6a7c8542361"
+    },
+    {
+        "path":  "BepInEx/pack-info/ButteryStancakes-RestoreMapper/LICENSE.txt",
+        "kind":  "新增",
+        "before_sha256":  null,
+        "after_sha256":  "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809"
+    },
+    {
+        "path":  "BepInEx/pack-info/ButteryStancakes-RestoreMapper/manifest.json",
+        "kind":  "新增",
+        "before_sha256":  null,
+        "after_sha256":  "ddd0193124ad48597bc0c1aae83ecfade90fefb9d97a40cac6e62b819ac62cba"
+    },
+    {
+        "path":  "BepInEx/pack-info/ButteryStancakes-RestoreMapper/README.md",
+        "kind":  "新增",
+        "before_sha256":  null,
+        "after_sha256":  "3630c53a33b9aa5722a5e20b3ca948f421b6594a03b8fca1a7cb9d0a9f654952"
+    },
+    {
+        "path":  "BepInEx/pack-info/ButteryStancakes-RestoreMapper/SOURCE.txt",
+        "kind":  "新增",
+        "before_sha256":  null,
+        "after_sha256":  "e5b7eb7c421ffc0341a77a712c34dee4288f429e484e58b06ae6b98d7fe7c9df"
+    },
+    {
+        "path":  "BepInEx/pack-info/config-changes.json",
+        "kind":  "替换",
+        "before_sha256":  "677d2130630dc8b1db0037278d31497a673c64efa43fc5badb825958d251030b",
+        "after_sha256":  "45a4bb7116f17a4d3913906ce3ac29c5835d87e65baa73ec1c183579e857af87"
+    },
+    {
+        "path":  "BepInEx/pack-info/display-pages.json",
+        "kind":  "替换",
+        "before_sha256":  "d9c3ac93656d023f1fe2acfe79cce8597e2685ef48835a17f02e74d4f327f4d5",
+        "after_sha256":  "9fa7a6e7eee5f4b71f0e3b2631e1220e34fe36e7999a22133294f86a4c95fece"
+    },
+    {
+        "path":  "BepInEx/pack-info/download-sources.json",
+        "kind":  "替换",
+        "before_sha256":  "322eb777a95e30e2c84974c134415dd54cda6ab75b17a06b1647d61cdd7ba483",
+        "after_sha256":  "25bf77720f26189f82c74ee2efd99fca0c3c9f43260136ff104c8795c442204e"
+    },
+    {
+        "path":  "BepInEx/pack-info/installed-files.sha256",
+        "kind":  "替换",
+        "before_sha256":  "a2bba9ad5564838cce8f74e49ac3325ee74e315fac73c584b87e5bab6049d3bb",
+        "after_sha256":  "f8ae4c596cc1efe7c0564cd8248573ac9ab8ed55319fa4536b3448f306d6c4f5"
+    },
+    {
+        "path":  "BepInEx/pack-info/local-universal-wrench.json",
+        "kind":  "替换",
+        "before_sha256":  "e3b0dfaca8901fb325eff3eef3005884c53995fc4210b4fa836a08dd82e04213",
+        "after_sha256":  "234a68e9102fb52652390bb5620252645bd1d834c71b1ce275e9b3c285ba153f"
+    },
+    {
+        "path":  "BepInEx/pack-info/manifest.json",
+        "kind":  "替换",
+        "before_sha256":  "79cdbcdd7b3d7fbbe88fb9fa49273cad0a355962bcb888d2a878491d09043005",
+        "after_sha256":  "83e530885ca0f77c9b8dadd109c69d6c51883c947dcfc6e328d7dc4d33fed650"
+    },
+    {
+        "path":  "BepInEx/pack-info/MODS.txt",
+        "kind":  "替换",
+        "before_sha256":  "4115ac584fab3039765032a7b1ae17f7d0da3611caf8f78145210fd79c9e670b",
+        "after_sha256":  "1ac217d657b44f9514e873a1e1da0bad29ef6b52324a540058cce47b7b950384"
+    },
+    {
+        "path":  "BepInEx/pack-info/NT1Ho-Hatchet/PROVENANCE.json",
+        "kind":  "替换",
+        "before_sha256":  "966a4692e03bbbb5bc25221166918d7efa47842338ec41f651e6e6e0bcbb0817",
+        "after_sha256":  "a7d80394b9b0554fa91349498b43b5d639a12680928ea2489f4f017ede4982e1"
+    },
+    {
+        "path":  "BepInEx/pack-info/NT1Ho-UniversalWrench/SOURCE_COMMIT.txt",
+        "kind":  "替换",
+        "before_sha256":  "227b6299f3e077a02ed743c3f503e31a64ddddbd3df6904c254bf5d13c7e8832",
+        "after_sha256":  "07eafae472ef5c0ded0b726a78a082678b17bb8e26527ace6d8cd5bb7ec4ce48"
+    },
+    {
+        "path":  "BepInEx/pack-info/original-files.json",
+        "kind":  "替换",
+        "before_sha256":  "fe0c2bc28285d05222d829f6cf52155d2bfb0507b3679d8430dec84a604c0045",
+        "after_sha256":  "e5ea3ad5e94724d8c19656de4715db52a709b4e5d201f2e2688930d17a9fab48"
+    },
+    {
+        "path":  "BepInEx/pack-info/sunnobunno-LandMineFartReverb/manifest.json",
+        "kind":  "新增",
+        "before_sha256":  null,
+        "after_sha256":  "a939c71bc7cbe5dec4cecca76550012376d78827fa05f2ba36b2b8fcd74c6587"
+    },
+    {
+        "path":  "BepInEx/pack-info/sunnobunno-LandMineFartReverb/README.md",
+        "kind":  "新增",
+        "before_sha256":  null,
+        "after_sha256":  "3bf52d49dfe832c6612916ded80c4e34bb98822396a6c0aaf329e972f3895b00"
+    },
+    {
+        "path":  "BepInEx/plugins/ButteryStancakes-RestoreMapper/restoremapper",
+        "kind":  "新增",
+        "before_sha256":  null,
+        "after_sha256":  "9cd560f0e26f6d83c11ccf9b149cbaef10f96016fa1a87ab88a9c803185e465d"
+    },
+    {
+        "path":  "BepInEx/plugins/ButteryStancakes-RestoreMapper/RestoreMapper.dll",
+        "kind":  "新增",
+        "before_sha256":  null,
+        "after_sha256":  "32592f5887c461fcfd9a08ee31903a60cff37ef95bfd9d3f0196aafa5893e086"
+    },
+    {
+        "path":  "BepInEx/plugins/NT1Ho-Hatchet/Hatchet.Core.dll",
+        "kind":  "替换",
+        "before_sha256":  "d3e58bfd4a7d325c6af6cf32907a94c0cd92aac2f61358b0d09203e618705ec9",
+        "after_sha256":  "22ae2fb8819482063f201aa88f3b97163a2a61777d5d74faaaee2441cd12f7ce"
+    },
+    {
+        "path":  "BepInEx/plugins/NT1Ho-Hatchet/Hatchet.dll",
+        "kind":  "替换",
+        "before_sha256":  "4c3b159040b74c95013d3de25266bf2ce9beefbbcff7a2cf0960795a3bf21eb2",
+        "after_sha256":  "8e0f29bfd8bb9fdccc4f2e8ed50affa899599106f38625263bae88817e6ac75f"
+    },
+    {
+        "path":  "BepInEx/plugins/sunnobunno-LandMineFartReverb/fartwithreverb",
+        "kind":  "新增",
+        "before_sha256":  null,
+        "after_sha256":  "8787a99458281f5a1505a9fdd70efb01fd72dcade72ddce53a0f4e485500089e"
+    },
+    {
+        "path":  "BepInEx/plugins/sunnobunno-LandMineFartReverb/LandMineFartReverb.dll",
+        "kind":  "新增",
+        "before_sha256":  null,
+        "after_sha256":  "bbbcbd451477fe55302d15d0ed5e52fd7713df1f81e47f26887cb17f2d42b25a"
+    },
+    {
+        "path":  "BepInEx/plugins/UniversalWrench/UniversalWrench.dll",
+        "kind":  "替换",
+        "before_sha256":  "df530bd440c7508251edbddd555a5f6b3f47318cd2de861a5364a8927bbd3535",
+        "after_sha256":  "f8f3eab0f3339d2eadd2fbcd0d085fa363186d765a2291bbb15567f3935b49b4"
+    }
+]
