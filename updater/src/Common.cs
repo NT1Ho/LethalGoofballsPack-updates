@@ -38,7 +38,7 @@ public class Manifest {
     public List<PackFile> files = new List<PackFile>();
     public List<string> deletes = new List<string>();
 }
-public class LocalState { public int schema = 1; public int newBadgeSchema; public string version = ""; public List<PackFile> files = new List<PackFile>(); public List<string> updatedPaths = new List<string>(); }
+public class LocalState { public int schema = 1; public int newBadgeSchema; public bool hatchetHitFeedbackMigrated; public string version = ""; public List<PackFile> files = new List<PackFile>(); public List<string> updatedPaths = new List<string>(); }
 public class Change { public string path; public bool existed; public string oldHash; public string newHash; public string backup; }
 public class Journal { public bool committed; public bool hadState; public string stateOldHash; public List<Change> changes = new List<Change>(); }
 public static class Data {
@@ -210,6 +210,9 @@ public class Engine {
     const string HatchetConfig = "BepInEx/config/NT1Ho.Hatchet.cfg";
     static readonly Regex AimHud = new Regex(@"^[ \t]*\[Aim HUD\][ \t]*(?:\r?\n|\z)(?<body>[\s\S]*?)(?=^[ \t]*\[|\z)", RegexOptions.Multiline|RegexOptions.IgnoreCase|RegexOptions.CultureInvariant);
     static readonly Regex Crosshair = new Regex(@"^([ \t]*Crosshair[ \t]*=[ \t]*)(?<value>[^ \t\r\n#;]+)", RegexOptions.Multiline|RegexOptions.IgnoreCase|RegexOptions.CultureInvariant);
+    const string HatchetHitFeedbackMigration = "BepInEx/pack-info/migrations/hatchet-hit-feedback-global.json";
+    static readonly Regex HatchetOnlyHitFeedback = new Regex(@"^([ \t]*Hit Feedback[ \t]*=[ \t]*)HatchetOnly(?=[ \t]*(?:[#;]|\r?$))",
+        RegexOptions.Multiline|RegexOptions.IgnoreCase|RegexOptions.CultureInvariant);
     const string ReviveConfig = "BepInEx/config/OpJosMod.ReviveCompany.cfg";
     static readonly Regex ReviveLimit = new Regex(@"^([ \t]*LimitAmountOfRevives[ \t]*=[ \t]*)(true|false)(?=[ \t]*\r?$)", RegexOptions.Multiline|RegexOptions.IgnoreCase|RegexOptions.CultureInvariant);
     readonly string root, home, statePath, pending;
@@ -279,12 +282,19 @@ public class Engine {
         SafePath.ValidateManifest(m); var state = State();
         progress("正在检查本地文件……",-1);
         var owned = state.files.ToDictionary(f => f.path, StringComparer.OrdinalIgnoreCase);
-        var nextState = new LocalState { version = m.version, files = m.files, newBadgeSchema = 1, updatedPaths = UpdatedPaths(m,state) };
+        bool enableHitFeedbackMigration = m.files.Any(f=>f.path==HatchetHitFeedbackMigration) && m.files.Any(f=>f.path==HatchetConfig);
+        bool migrateHitFeedback = enableHitFeedbackMigration && !state.hatchetHitFeedbackMigrated;
+        var nextState = new LocalState { version = m.version, files = m.files, newBadgeSchema = 1,
+            hatchetHitFeedbackMigrated = state.hatchetHitFeedbackMigrated || migrateHitFeedback, updatedPaths = UpdatedPaths(m,state) };
         var changed = new List<PackFile>(); var deletions = new List<string>(); int skipped = 0;
         foreach (var f in m.files) {
             string p = SafePath.Target(root, f.path);bool exists=File.Exists(p);
             // Adopt existing personal configs; later replace only explicitly changed pack defaults (with backup).
             bool migrateHatchet = NeedsGlobalCrosshair(m.version,state.version,f);
+            if(f.path==HatchetConfig && exists && migrateHitFeedback && NeedsGlobalHitFeedback(File.ReadAllText(p))){
+                changed.Add(f);
+                continue;
+            }
             if(exists&&!migrateHatchet&&f.path.StartsWith("BepInEx/config/",StringComparison.OrdinalIgnoreCase)&&f.path.EndsWith(".cfg",StringComparison.OrdinalIgnoreCase)&&(!owned.ContainsKey(f.path)||owned[f.path].sha256==f.sha256))continue;
             if (!exists || new FileInfo(p).Length != f.size || Data.Hash(p) != f.sha256) changed.Add(f);
         }
@@ -330,11 +340,13 @@ public class Engine {
                 var f=changed[i];
                 Backup(journal,f.path,f.sha256);
                 var change=journal.changes[i];
-                if(change.existed) {
-                    string saved=Path.Combine(pending,change.backup), staged=Path.Combine(pending,"new-"+i);
+                string staged=Path.Combine(pending,"new-"+i);
+                string saved=Path.Combine(pending,change.backup);
+                if(f.path==HatchetConfig && enableHitFeedbackMigration && (migrateHitFeedback || !change.existed))
+                    change.newHash=StageGlobalHitFeedback(change.existed?saved:staged,staged);
+                else if(change.existed)
                     change.newHash=NeedsGlobalCrosshair(m.version,state.version,f)
                         ? StageGlobalCrosshair(saved,staged) : StageReviveDefault(m.version,f,saved,staged);
-                }
             }
             foreach (string n in deletions) Backup(journal, n, null);
             Data.Atomic(Path.Combine(pending, "journal.json"), Data.Json(journal)); journalWritten = true;
@@ -380,6 +392,22 @@ public class Engine {
         });
         if(!AimHud.IsMatch(previous))
             migrated+=newline+"[Aim HUD]"+newline+"Crosshair = Global"+newline;
+        File.WriteAllText(staged,migrated,encoding);
+        return Data.Hash(staged);
+    }
+    static bool NeedsGlobalHitFeedback(string previous) {
+        return AimHud.Matches(previous).Cast<Match>().Any(section=>HatchetOnlyHitFeedback.IsMatch(section.Groups["body"].Value));
+    }
+    static string StageGlobalHitFeedback(string saved,string staged) {
+        byte[] bytes=File.ReadAllBytes(saved);
+        bool bom=bytes.Length>=3&&bytes[0]==0xef&&bytes[1]==0xbb&&bytes[2]==0xbf;
+        var encoding=new UTF8Encoding(bom,true);
+        int offset=bom?3:0;
+        string previous=encoding.GetString(bytes,offset,bytes.Length-offset);
+        string migrated=AimHud.Replace(previous,section=>{
+            var body=section.Groups["body"];
+            return section.Value.Substring(0,body.Index-section.Index)+HatchetOnlyHitFeedback.Replace(body.Value,"${1}Global");
+        });
         File.WriteAllText(staged,migrated,encoding);
         return Data.Hash(staged);
     }

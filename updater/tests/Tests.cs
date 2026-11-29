@@ -88,9 +88,52 @@ class Tests {
             runRoot=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"runs",DateTime.UtcNow.ToString("yyyyMMddHHmmss"));Directory.CreateDirectory(runRoot);
             if(args.Contains("--publisher")){Publishing();PublishingConcurrency();Console.WriteLine("Publisher regression checks passed.");return;}
             if(args.Contains("--badges")){Badges();Console.WriteLine("Badge regression checks passed.");return;}
-            var timer=Stopwatch.StartNew();Paths();Updates();Retirement();Badges();MutableConfigs();ReviveDefault();Recovery();Publishing();PublishingConcurrency();GameProcess();timer.Stop();
+            if(args.Contains("--hit-feedback")){HitFeedbackMigration();Console.WriteLine("Hit feedback migration checks passed.");return;}
+            var timer=Stopwatch.StartNew();Paths();Updates();Retirement();Badges();MutableConfigs();ReviveDefault();HitFeedbackMigration();Recovery();Publishing();PublishingConcurrency();GameProcess();timer.Stop();
             Console.WriteLine("RESULT: "+passed+" checks passed in "+timer.Elapsed.TotalSeconds.ToString("0.00")+" s; fixtures only; no real game files changed.");
         }catch(Exception e){Console.Error.WriteLine(e);Environment.ExitCode=1;}
+    }
+    static void HitFeedbackMigration() {
+        const string cfg="BepInEx/config/NT1Ho.Hatchet.cfg";
+        const string marker="BepInEx/pack-info/migrations/hatchet-hit-feedback-global.json";
+        const string defaults="[Aim HUD]\r\nCrosshair = Global\r\nHit Feedback = HatchetOnly\r\n";
+        const string personallySet="[Other]\r\nHit Feedback = HatchetOnly\r\n[Aim HUD]\r\nCrosshair = Off\r\nHit Feedback = HatchetOnly  # retain\r\n[Other Again]\r\nFlag = false\r\n";
+        var feed=new Downloads();
+        var config=F(feed,cfg,defaults,"V2.6.5");
+        var policy=F(feed,marker,"{}", "V2.6.5");
+        var basePack=new Manifest{version="V2.6.5",files=new List<PackFile>{config}};
+        var hotfix=new Manifest{version="V2.6.5",files=new List<PackFile>{config,policy}};
+        var root=NewRoot();
+        feed.manifest=basePack;
+        Run(root,feed);
+        var path=Target(root,cfg);
+        File.WriteAllText(path,personallySet,new UTF8Encoding(true));
+        feed.manifest=hotfix;
+        var result=Run(root,feed);
+        Assert(result.downloaded==2 && File.ReadAllText(path)==personallySet.Replace("HatchetOnly  # retain","Global  # retain") &&
+               File.ReadAllBytes(path)[0]==0xef,"same-version Hatchet migration edits only the Aim HUD key and preserves BOM / layout");
+        Put(root,cfg,personallySet);
+        Assert(Run(root,feed).latest && File.ReadAllText(path)==personallySet,"a player may switch back after the one-time migration");
+        foreach(string choice in new[]{"Global","Off"}){
+            var old=NewRoot();
+            string contents=defaults.Replace("HatchetOnly",choice).Replace("Crosshair = Global","Crosshair = Off");
+            Put(old,cfg,contents);
+            var time=File.GetLastWriteTimeUtc(Target(old,cfg));
+            Assert(Run(old,feed).downloaded==1 && File.ReadAllText(Target(old,cfg))==contents &&
+                   time==File.GetLastWriteTimeUtc(Target(old,cfg)),choice+" and personal crosshair remain byte-for-byte unchanged");
+        }
+        var local=NewRoot();
+        Put(local,cfg,personallySet);
+        Assert(Run(local,feed).downloaded==2 && File.ReadAllText(Target(local,cfg)).Contains("Global  # retain"),
+            "an existing config with no updater history also migrates");
+        var fresh=NewRoot();
+        Assert(Run(fresh,feed).downloaded==2 && File.ReadAllText(Target(fresh,cfg))==defaults.Replace("HatchetOnly","Global"),
+            "fresh installations receive global hit feedback");
+        var later=NewRoot();
+        feed.manifest=new Manifest{version="V2.6.6",files=new List<PackFile>{config,policy}};
+        Put(later,cfg,defaults);
+        Assert(Run(later,feed).downloaded==2 && File.ReadAllText(Target(later,cfg)).Contains("Hit Feedback = Global"),
+            "players skipping this hotfix still receive the migration");
     }
     static void Badges() {
         string root=NewRoot(),statePath=Target(root,".lcpack-updater/state.json");
